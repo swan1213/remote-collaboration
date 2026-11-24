@@ -6,16 +6,20 @@
 // Builds a path to a file in /public/images that works with any deploy base path.
 const img = (file) => `${import.meta.env.BASE_URL}images/${file}`;
 
+const contactEmail = "joshua17@habi-labs.com";
+
 export const site = {
   name: "Habi Labs",
   legalName: "Habi Labs Inc.",
-  email: "joshualarraquel17@gmail.com",
+  email: contactEmail,
   bookingUrl: "https://calendly.com/joshualarraquel17/30min",
   bookingTitle: "30-minute call",
   office: "Bonifacio Global City, Taguig, Metro Manila",
   workingHours: "Monday to Friday, 9:00–18:00 Manila time (UTC+8)",
-  // Optional: a Formspree / Getform endpoint so form messages arrive without opening an email app.
-  formEndpoint: "",
+  // Where the contact form sends messages. FormSubmit (formsubmit.co) forwards them to contactEmail.
+  // The very first message triggers an "Activate Form" email to that inbox; click it once and
+  // every message after that is delivered. (A Formspree endpoint also works here.)
+  formEndpoint: `https://formsubmit.co/ajax/${contactEmail}`,
 };
 
 export const nav = [
