@@ -1,42 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-
-export const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** Returns true once the element has scrolled into view (and stays true). */
-export function useInView(ref, { threshold = 0.12, rootMargin = "0px 0px -40px 0px" } = {}) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
-      setInView(true);
-      return;
-    }
-    const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setInView(true);
-        obs.disconnect();
-      }
-    }, { threshold, rootMargin });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [ref, threshold, rootMargin]);
-  return inView;
-}
-
-/** Re-renders on an interval and returns the current Date. */
-export function useNow(intervalMs = 15000) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), intervalMs);
-    return () => clearInterval(id);
-  }, [intervalMs]);
-  return now;
-}
+import { useEffect, useState } from "react";
 
 /** True when the page has scrolled past `offset` pixels. */
-export function useScrolled(offset = 12) {
+export function useScrolled(offset = 8) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > offset);
@@ -65,40 +30,35 @@ export function useActiveSection(ids) {
   return active;
 }
 
-/** Animates a number from 0 to `target` once the element is visible. */
-export function useCountUp(target, duration = 1400) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { threshold: 0.6, rootMargin: "0px" });
-  const [value, setValue] = useState(0);
+/**
+ * Our office hours (9:00–18:00 in Manila, UTC+8, no daylight saving)
+ * expressed in the visitor's own time zone.
+ */
+export function useOfficeHoursForVisitor() {
+  const [info, setInfo] = useState(null);
   useEffect(() => {
-    if (!inView) return;
-    if (prefersReducedMotion()) { setValue(target); return; }
-    let raf;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, target, duration]);
-  return [ref, value];
-}
+    const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const now = new Date();
+    // today's date in Manila
+    const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit" })
+      .format(now).split("-").map(Number);
+    const start = new Date(Date.UTC(y, m - 1, d, 1, 0)); // 09:00 PHT
+    const end = new Date(Date.UTC(y, m - 1, d, 10, 0));  // 18:00 PHT
 
-/* ---------- time helpers ---------- */
-export const formatTime = (date, timeZone) =>
-  new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone }).format(date);
+    const time = (date) => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: visitorTz }).format(date);
+    const day = (date, tz) => new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: tz }).format(date);
+    const sameAsManila = time(start) === new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(start);
 
-export const formatLongDate = (date, timeZone) =>
-  new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone }).format(date);
-
-export function workState(date, timeZone) {
-  const hour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone }).format(date));
-  const day = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone }).format(date);
-  if (day === "Sat" || day === "Sun") return { label: "Weekend", on: false };
-  if (hour >= 9 && hour < 18) return { label: "In office", on: true };
-  if (hour >= 6 && hour < 9) return { label: "Morning", on: false };
-  if (hour >= 18 && hour < 23) return { label: "Evening", on: false };
-  return { label: "Sleeping 💤", on: false };
+    const city = visitorTz.split("/").pop().replace(/_/g, " ");
+    setInfo({
+      sameAsManila,
+      city,
+      from: time(start),
+      to: time(end),
+      dayShift: day(start, visitorTz) !== day(start, "Asia/Manila"), // e.g. our morning is your previous evening
+      fromDay: day(start, visitorTz),
+      manilaDay: day(start, "Asia/Manila"),
+    });
+  }, []);
+  return info;
 }

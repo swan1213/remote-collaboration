@@ -1,206 +1,245 @@
 /* =========================================================
-   All website text lives here — edit this file to update the site.
-   Items marked TODO are placeholders: replace them with real info.
+   All website text lives here. Edit this file to update the site.
+   Lines marked TODO need real information from you.
    ========================================================= */
 
+// Builds a path to a file in /public/images that works with any deploy base path.
+const img = (file) => `${import.meta.env.BASE_URL}images/${file}`;
+
 export const site = {
-  name: "Habi Labs", // TODO: your company name
+  name: "Habi Labs",
   legalName: "Habi Labs Inc.",
-  tagline: "Weaving software and the teams that ship it, from Manila to the world.",
   email: "joshualarraquel17@gmail.com",
-  // TODO: your Calendly event link, e.g. "https://calendly.com/your-name/15min"
-  // While empty, the calendar tab shows a friendly fallback instead of the embed.
   bookingUrl: "https://calendly.com/joshualarraquel17/30min",
-  bookingTitle: "30-minute intro call",
-  workingHours: "Mon–Fri · 9:00–18:00 PHT",
-  office: "BGC, Taguig City, Metro Manila, Philippines",
-  // Optional: paste a Formspree / Getform endpoint to receive form messages directly,
-  // e.g. "https://formspree.io/f/abcdwxyz". Leave empty to open the visitor's email app.
+  bookingTitle: "30-minute call",
+  office: "Bonifacio Global City, Taguig, Metro Manila",
+  workingHours: "Monday to Friday, 9:00–18:00 Manila time (UTC+8)",
+  // Optional: a Formspree / Getform endpoint so form messages arrive without opening an email app.
   formEndpoint: "",
-  social: {
-    linkedin: "#",
-    github: "#",
-    facebook: "#",
-  },
 };
 
 export const nav = [
   { id: "services", label: "Services" },
   { id: "why-us", label: "Why us" },
-  { id: "process", label: "Process" },
-  { id: "partnership", label: "Partnership" },
-  { id: "team", label: "Team" },
+  { id: "process", label: "How we work" },
+  { id: "about", label: "About" },
   { id: "faq", label: "FAQ" },
 ];
 
-export const mobileNav = [
-  { id: "news", label: "News" },
-  { id: "services", label: "Services" },
-  { id: "why-us", label: "Why us" },
-  { id: "process", label: "Process" },
-  { id: "partnership", label: "Partnership" },
-  { id: "team", label: "Team" },
-  { id: "company", label: "Company" },
-  { id: "faq", label: "FAQ" },
+export const hero = {
+  eyebrow: "Software studio in Manila",
+  title: "We build and look after software for growing companies.",
+  intro:
+    "Habi Labs is a small engineering team in Bonifacio Global City. We take on a few projects at a time, mostly web platforms, internal tools and AI automation, and we usually stay involved long after launch.",
+  photo: {
+    src: img("bgc-sunset.jpg"),
+    alt: "Bonifacio Global City and the Makati skyline at sunset, seen from above",
+    caption: "Bonifacio Global City, Taguig, at sunset.",
+  },
+};
+
+export const facts = [
+  { label: "Office", value: "BGC, Taguig, Metro Manila" },
+  { label: "Hours", value: "9:00–18:00 PHT (UTC+8)" },
+  { label: "Working language", value: "English" },
+  { label: "Engagements", value: "Projects or dedicated engineers" },
 ];
 
-// TODO: replace with your real numbers
-export const heroStats = [
-  { value: 10, suffix: "+ yrs", label: "Senior engineering experience" },
-  { text: "UTC+8", label: "Overlaps APAC, US & EU" },
-  { value: 100, suffix: "%", label: "English-fluent teams" },
-];
+export const services = {
+  intro: "Most of our work falls into five areas. If yours doesn't, ask anyway.",
+  items: [
+    {
+      title: "Web platforms",
+      text: "Customer portals, booking and ordering systems, dashboards and SaaS products. Usually React or Next.js on the front end, Node.js or Python behind it, and PostgreSQL for data, hosted on whichever cloud you already use.",
+    },
+    {
+      title: "AI automation",
+      text: "Reading invoices and forms, sorting support tickets, searching across your own documents. Before anything goes live we test it against a few hundred real examples from your business, so you know how often it gets things right.",
+    },
+    {
+      title: "Websites and CMS",
+      text: "Marketing sites your team can edit without calling a developer. We work with WordPress, Sanity and Webflow, and we'll suggest one based on who will be doing the editing.",
+    },
+    {
+      title: "CRM setup and integrations",
+      text: "Setting up HubSpot, Salesforce or Zoho and connecting it properly to your website forms, billing and support inbox, so nobody has to copy data between tabs by hand.",
+    },
+    {
+      title: "Dedicated engineers",
+      text: "If you need people rather than a project, we can place senior Filipino developers in your team full-time. They join your standups and work in your repositories. We handle hiring, payroll and equipment.",
+    },
+  ],
+};
 
-// Typed code in the hero — [cssClass, text]; "" = plain text
-export const heroCode = [
-  ["c", "// Manila → the world, in UTC+8\n"],
-  ["k", "import"], ["", " { "], ["p", "habi"], ["", " } "], ["k", "from"], ["s", ' "@habilabs/studio"'], ["", ";\n\n"],
-  ["k", "const"], ["", " team = "], ["k", "await"], ["", " habi."], ["f", "assemble"], ["", "({\n"],
-  ["", "  location: "], ["s", '"Manila, PH"'], ["", ",\n"],
-  ["", "  timezone: "], ["s", '"UTC+8"'], ["", ",\n"],
-  ["", "  overlap:  ["], ["s", '"APAC"'], ["", ", "], ["s", '"US"'], ["", ", "], ["s", '"EU"'], ["", "],\n"],
-  ["", "  stack:    ["], ["s", '"Next.js"'], ["", ", "], ["s", '"Python"'], ["", ", "], ["s", '"AWS"'], ["", "],\n"],
-  ["", "  values:   ["], ["s", '"bayanihan"'], ["", ", "], ["s", '"malasakit"'], ["", "],\n"],
-  ["", "});\n\n"],
-  ["k", "await"], ["", " team."], ["f", "ship"], ["", "(yourProduct);\n"],
-  ["ok", "// ✓ deployed · tests passing · client happy"],
-];
-
-export const industries = [
-  "Fintech & e-wallets", "SaaS", "E-commerce", "BPO & CX", "Healthcare",
-  "Logistics", "Real estate", "EdTech", "Manufacturing",
-];
-
-// TODO: edit these to your real announcements
-export const news = [
-  { date: "2026-11-18", tag: "Studio", tone: "gold", text: "Our new website is live, with a fresh look at how we build and partner from Manila." },
-  { date: "2026-10-06", tag: "Partnership", tone: "blue", text: "The Bayanihan Partner Program is open. We're looking for partners in the US, Canada, Australia and the UK." },
-  { date: "2026-08-22", tag: "AI", tone: "red", text: "We launched an AI Automation practice for evaluated, observable agents that are safe to run in production." },
-  { date: "2026-06-12", tag: "Milestone", tone: "", text: "Maligayang Araw ng Kalayaan! On Independence Day, Habi Labs officially opened its doors in Bonifacio Global City." },
-];
-
-export const pillars = [
-  { title: "Architecture", text: "Systems designed to scale with your business, with clean boundaries, sound data models and infrastructure you can reason about." },
-  { title: "Analytics", text: "We instrument everything. Decisions come from dashboards, funnels and real usage data, not from guesses." },
-  { title: "Automation", text: "AI agents and workflows that remove repetitive work. Each one is evaluated, monitored and safe for production." },
-];
-
-export const ways = [
-  { title: "Build", text: "Project-based delivery, from idea to launched product." },
-  { title: "Embed", text: "Dedicated Filipino engineers who join your team as their own." },
-  { title: "Partner", text: "Referral and revenue-share arrangements for long-term allies." },
-];
-
-export const services = [
-  { icon: "code", title: "Full-Stack Development", text: "Web apps, SaaS platforms, mobile and APIs built with modern stacks and solid testing, and engineered to last.", tags: ["Next.js", "Node", "Python", "React Native"] },
-  { icon: "ai", title: "AI Automation", text: "LLM agents, RAG knowledge bases, document processing and workflow automation, all with evals and guardrails built in.", tags: ["LLM agents", "RAG", "n8n", "Evals"] },
-  { icon: "cms", title: "CMS Solutions", text: "Fast marketing sites and content platforms that your team can edit without filing a ticket.", tags: ["WordPress", "Sanity", "Strapi", "Webflow"] },
-  { icon: "crm", title: "CRM Solutions", text: "CRM setup, integrations and custom pipelines that connect sales, support and operations.", tags: ["HubSpot", "Salesforce", "Zoho", "Custom"] },
-  { icon: "cloud", title: "Cloud & DevOps", text: "CI/CD, infrastructure-as-code, monitoring and cost optimisation on AWS, GCP or Azure.", tags: ["AWS", "Docker", "Terraform", "GitHub Actions"] },
-  { icon: "team", title: "Dedicated PH Teams", text: "Your own senior Filipino developers, QA and PMs, vetted by us and managed with you. You get startup speed at sustainable cost.", featured: true, cta: "Build my team" },
-];
-
-// "Why us" section — first item is the wide featured card, the rest sit below the Philippine advantage
-export const whyUs = [
+export const commitments = [
   {
-    title: "What makes us different?",
-    text: "We start with your business goals and work back to the code. You get senior engineers with real production AI experience, and a team that's still here after launch.",
-    tags: ["Business-first thinking", "Senior-led delivery", "AI & automation depth", "Modern tech stack", "Transparent communication", "Built to scale"],
+    title: "You talk to the people writing the code.",
+    text: "There are no account managers passing messages along. The engineers on your project are on your calls and in your chat.",
   },
   {
-    title: "Why should businesses trust us?",
-    text: "Trust comes from how we deliver: on schedule, with quality you can see in every demo, and with support that continues after launch.",
-    tags: ["Quality you can see", "Predictable delivery", "Measurable results", "Technical excellence", "NDA & IP protection", "Long-term support"],
+    title: "You see progress every week.",
+    text: "From the first week there's a staging site you can click through, and every Friday we walk you through what changed.",
   },
   {
-    title: "What partnerships are we looking for?",
-    text: "We do our best work with people who plan in years, not sprints. If you'd rather build a relationship than run a transaction, let's talk.",
-    tags: ["Business collaborations", "Strategic partnerships", "Technology partners", "Startups & founders", "Enterprise projects", "Agencies & consultants"],
+    title: "Prices are agreed in writing first.",
+    text: "If the scope changes halfway through, we tell you what it will cost before we do the extra work, not after.",
   },
   {
-    title: "How do we approach collaboration?",
-    text: "We listen first, agree on what success looks like, and keep you informed throughout. We hold ourselves accountable and expect the same of the partnership.",
-    tags: ["Goals before code", "Weekly demos", "Shared accountability", "Continuous improvement", "Mutual growth"],
+    title: "Everything we build is yours.",
+    text: "Code, designs, documentation and accounts sit under your name from day one. If you ever leave, nothing is held back.",
   },
 ];
 
-export const whyPh = [
-  { big: "EN", title: "English-first communication", text: "English is an official language and the language of business here, so you won't need translators or deal with lost context." },
-  { big: "1.7M+", title: "A deep IT-BPM talent pool", text: "The country has a mature global-services industry with strong engineering universities and a culture of client care." },
-  { big: "24h", title: "Follow-the-sun delivery", text: "US and EU teams hand off at the end of their day and come back to progress, with live overlap for standups." },
-  { big: "₱→$", title: "Sustainable cost", text: "Senior quality at a fraction of onshore rates. You can reinvest the savings in product instead of overhead." },
-];
+export const manila = {
+  title: "Why a team in Manila",
+  lead: "Clients usually ask about three things: cost, time zone and language.",
+  points: [
+    {
+      title: "Cost",
+      text: "Senior engineers here cost a fraction of what they do in Sydney, London or San Francisco. The point isn't cheap work. It's being able to afford experienced people.",
+    },
+    {
+      title: "Time zone",
+      text: "Manila is UTC+8, so we share most of the working day with Singapore, Hong Kong, Tokyo and Australia. With Europe and the US the days barely overlap, which suits handovers. We keep an hour or two free for calls.",
+    },
+    {
+      title: "Language",
+      text: "English is an official language in the Philippines and the default at work. Written updates, code reviews and meetings all happen in English.",
+    },
+  ],
+  photo: {
+    src: img("bgc-32nd-street.jpg"),
+    alt: "Glass office and residential towers along a wide, tree-lined street in Bonifacio Global City",
+    caption: "32nd Street, Bonifacio Global City.",
+  },
+  collageCaption: "32nd Street in Bonifacio Global City. Inset: the BGC skyline from the north.",
+};
 
-export const worldCities = [
-  { city: "San Francisco", tz: "America/Los_Angeles" },
-  { city: "New York", tz: "America/New_York" },
-  { city: "Toronto", tz: "America/Toronto" },
-  { city: "London", tz: "Europe/London" },
-  { city: "Singapore", tz: "Asia/Singapore" },
-  { city: "Sydney", tz: "Australia/Sydney" },
-];
+export const process = {
+  intro: "Every project is a little different, but most go roughly like this.",
+  steps: [
+    {
+      title: "A first call",
+      when: "30 minutes, free",
+      text: "You tell us what you're trying to do and we ask a lot of questions. If we're not the right fit, we'll say so and point you to someone who is, if we know one.",
+    },
+    {
+      title: "A written proposal",
+      when: "Within a week",
+      text: "Scope, price and timeline on paper. We quote a fixed price when the scope is clear and a monthly rate when it isn't.",
+    },
+    {
+      title: "Building",
+      when: "Weekly demos",
+      text: "You get access to the code and a staging site from the start. Every Friday we show you what works and what doesn't yet.",
+    },
+    {
+      title: "After launch",
+      when: "Ongoing",
+      text: "We watch for errors, fix what comes up and keep improving things. Most clients keep us on a small monthly plan for this.",
+    },
+  ],
+};
 
-export const steps = [
-  { title: "Kwentuhan", tagline: "Discovery call", text: "A real conversation about your business, your users and your constraints. We ask questions before we write any code." },
-  { title: "Blueprint", tagline: "Scope & architecture", text: "A clear plan with milestones, a tech approach, a fixed or flexible budget and an honest timeline." },
-  { title: "Build in the open", tagline: "Weekly demos", text: "You get access to the repo and staging on day one, plus async updates every day and a working demo every week." },
-  { title: "Alaga", tagline: "Launch & long-term care", text: "Alaga means care. After launch we stay on to monitor, improve and support the product, and we leave the codebase better than we found it." },
-];
-
-export const stack = [
-  { title: "Frontend", items: ["React", "Next.js", "Vue / Nuxt", "TypeScript", "Tailwind", "React Native"] },
-  { title: "Backend", items: ["Node.js", "Python / FastAPI", "Laravel", "PostgreSQL", "Redis", "GraphQL"] },
-  { title: "AI & Automation", items: ["Claude / OpenAI APIs", "LangGraph", "Vector DBs", "n8n / Make", "Evals", "MCP"] },
-  { title: "Cloud & Ops", items: ["AWS", "Google Cloud", "Vercel", "Docker", "Terraform", "Sentry"] },
-];
-
-export const partnerTypes = [
-  { title: "Referral partner", text: "Introduce a client who needs software. When the project signs, you earn a commission. We handle scoping, delivery and support." },
-  { title: "Revenue-share partner", text: "Work with us long term on accounts you bring and manage. You share in the revenue for as long as the relationship lasts." },
-];
-
-export const partnerSteps = [
-  { title: "Apply", text: "Tell us about your network and the clients you serve." },
-  { title: "Intro call", text: "We meet for 30 minutes to check fit, values and goals." },
-  { title: "Agreement", text: "We agree transparent written terms covering commission or revenue share." },
-  { title: "Grow together", text: "You get shared pipeline updates, regular payouts and long-term trust." },
-];
-
-export const values = [
-  { title: "Bayanihan", tagline: "We lift together", text: "Your team and ours work as one. Nobody carries the weight alone." },
-  { title: "Malasakit", tagline: "We care like owners", text: "We treat your product, your users and your budget as if they were our own." },
-  { title: "Palabra de honor", tagline: "Our word is our bond", text: "We keep promises, give honest estimates and raise bad news early." },
-  { title: "Diskarte", tagline: "Resourceful by nature", text: "We find the smart and simple way through hard problems." },
-];
-
-// Founders — add `photo: "/team/juan.jpg"` (file in /public/team) to show a photo instead of initials.
+// TODO: add real headshots (put files in /public/team and set photo: "/team/jeff.jpg")
+// and replace the bios with specifics: years of experience, past companies, what each of you actually does.
 export const founders = [
-  { name: "Jeff Santos", role: "Co-Founder & CEO", bio: "Leads partnerships and client strategy. Turns business goals into roadmaps that engineering teams can deliver." },
-  { name: "Joshua Larraquel", role: "Co-Founder & CTO", bio: "Full-stack and AI engineer. Owns architecture, code quality and the growth of our senior engineering bench." },
+  {
+    name: "Jeff Santos",
+    role: "Co-founder, CEO",
+    bio: "Jeff looks after clients and partners. He's usually the first person you'll speak to, and he stays on the project to keep scope, budget and timelines honest.",
+    photo: "",
+  },
+  {
+    name: "Joshua Larraquel",
+    role: "Co-founder, CTO",
+    bio: "Joshua leads engineering. He designs the systems, reviews the code and works hands-on with the team on every project.",
+    photo: "",
+  },
 ];
 
-// Company profile rows: [label, value]
-export const companyProfile = [
-  ["Company", "Habi Labs Inc."],
-  ["Established", "2026"],
-  ["Headquarters", "Bonifacio Global City, Taguig, Metro Manila, Philippines"],
-  ["Services", "Full-stack development, AI automation, CMS, CRM, Cloud & DevOps, dedicated teams"],
-  ["Working hours", "Mon–Fri · 9:00–18:00 PHT, flexible US/EU overlap"],
-  ["Languages", "English, Filipino"],
-  ["Billing", "USD, PHP · Wire, Wise, PayPal"],
-];
+export const about = {
+  title: "Who we are",
+  text: [
+    "Habi Labs was started in 2026 by Jeff Santos and Joshua Larraquel. Habi is the Filipino word for weaving. We liked it because a lot of our job is making the business side and the technical side hold together.",
+  ],
+  quote: "We're deliberately small, so the people who scope your project are the same people who build it.",
+  details: [
+    ["Company", "Habi Labs Inc."],
+    ["Founded", "2026"],
+    ["Office", "Bonifacio Global City, Taguig, Metro Manila"],
+    ["Languages", "English, Filipino"],
+    ["Billing", "USD or PHP, by bank transfer, Wise or PayPal"],
+  ],
+};
+
+export const skylinePhoto = {
+  src: img("bgc-skyline.jpg"),
+  alt: "The Bonifacio Global City skyline rising above a canopy of trees on a cloudy day",
+  caption: "The BGC skyline from the north.",
+};
+export const partners = {
+  title: "Referral partners",
+  text: [
+    "We work with a few consultants, agencies and founders who send clients our way. If you know businesses that need software built, we pay a referral fee on projects that go ahead, or a share of revenue for clients you continue to manage yourself.",
+    "You don't need a technical background. Terms are agreed in writing before anything starts.",
+  ],
+};
 
 export const faqs = [
-  { q: "Why work with a team in the Philippines?", a: "You get senior, English-fluent engineers in a timezone (UTC+8) that overlaps APAC and gives US and EU teams near round-the-clock progress, at a much more sustainable cost than onshore hiring. Filipino work culture is known for care, loyalty and strong client service." },
-  { q: "Can you work during US or European business hours?", a: "Yes. We schedule overlap windows for standups and reviews. Many of our engineers work shifted hours, so you get live collaboration plus async progress overnight." },
-  { q: "What does a typical project timeline look like?", a: "Most MVPs ship in 6–12 weeks. Larger platforms are delivered in phases, with a working release every 2 weeks. You'll get an honest timeline in the Blueprint phase before you commit." },
-  { q: "How do you price projects?", a: "We offer fixed-price projects with a clear scope, monthly retainers for dedicated teams, and time-and-materials for evolving work. We'll recommend whichever model fits your situation best." },
-  { q: "How do you protect our data and IP?", a: "We sign NDAs before any detailed discussion, follow least-privilege access, use company-managed devices and comply with the Philippine Data Privacy Act of 2012 (RA 10173). We'll also work within your GDPR, HIPAA or SOC 2 requirements." },
-  { q: "Who owns the code?", a: "You do. All intellectual property transfers to you on payment, and the code lives in your repositories from day one." },
-  { q: "Do you provide support after launch?", a: "Yes. That's Alaga. We offer monitoring, maintenance and improvement retainers so your product keeps getting better after it goes live." },
-  { q: "Can you take over an existing codebase?", a: "Absolutely. We start with a short code audit and onboarding, then stabilise, document and improve the system without disrupting your users." },
-  { q: "Do I need to be technical to become a partner?", a: "No. Partners bring relationships and business understanding, and we handle everything technical, from scoping through delivery and support." },
-  { q: "How quickly can you start?", a: "Usually within 1–2 weeks of signing. Dedicated team members can often be matched within 2–3 weeks." },
+  {
+    q: "How much does a project cost?",
+    a: "It depends on the size, so we don't publish a price list. After the first call we send a written proposal with a fixed price or a monthly rate. You'll know the number before you commit to anything.",
+  },
+  {
+    q: "How long does a typical project take?",
+    a: "A first version of a web platform usually takes 6 to 12 weeks. Smaller jobs, like a website or a CRM setup, are often done in 2 to 4 weeks.",
+  },
+  {
+    q: "Can you work during our business hours?",
+    a: "For Asia and Australia, mostly yes. For Europe and the US we agree on a regular overlap for calls, usually an hour or two, and do the rest through written updates.",
+  },
+  {
+    q: "Who owns the code?",
+    a: "You do. It lives in your repositories and accounts from the first day, and the intellectual property is yours once each invoice is paid.",
+  },
+  {
+    q: "Will you sign an NDA?",
+    a: "Yes, before we go into detail. We also follow the Philippine Data Privacy Act of 2012 and can work within your own security requirements.",
+  },
+  {
+    q: "Can you take over an existing codebase?",
+    a: "Yes. We start with a short paid review so we understand what's there, then agree on what to fix first.",
+  },
+  {
+    q: "How soon can you start?",
+    a: "Usually within one to two weeks of agreeing on the proposal. Placing a dedicated engineer takes a little longer, typically two to four weeks.",
+  },
 ];
 
-export const interests = ["A project", "A dedicated team", "AI automation", "Partnership"];
+export const interests = ["A new project", "Dedicated engineers", "AI automation", "Referral partnership", "Something else"];
+
+// Image credits (required by the Creative Commons licences)
+export const photoCredits = [
+  {
+    what: "BGC at sunset",
+    author: "Mickeyeva",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File:View_from_Grand_Hyatt_Manila_overlooking_Bonifacio_Global_City_and_Makati_skylines_at_sunset.jpg",
+  },
+  {
+    what: "32nd Street, BGC",
+    author: "Ralff Nestor Nacor",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File:32nd_St.,_BGC,_Taguig,_Aug_2026.jpg",
+  },
+  {
+    what: "BGC skyline",
+    author: "Lawrence Ruiz",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    source: "https://commons.wikimedia.org/wiki/File:Bonifacio_Global_City_Skyline.jpg",
+  },
+];
