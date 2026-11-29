@@ -2,7 +2,7 @@
 
 A responsive marketing and lead-generation website for Habi Labs, a software engineering team in Manila, Philippines, that is building an AI training collaboration network in the United States and Canada.
 
-The site has two conversion paths:
+The site has two conversion path:
 
 - **Book a Call.** Every booking button scrolls to the contact area, which opens with an embedded Calendly calendar. There is no popup. The buttons are in the navigation bar, the hero, the collaboration section, the booking section, the contact section and the final call to action.
 - **Send Us a Message.** A validated contact form sends each message to the company inbox through Resend.
