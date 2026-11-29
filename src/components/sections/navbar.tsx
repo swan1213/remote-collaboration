@@ -11,7 +11,8 @@ import { Logo } from "@/components/ui/logo";
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>("home");
+  // No link is highlighted until a homepage section is in view (so legal pages highlight nothing).
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -20,16 +21,17 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Highlight the link of the section currently in view.
+  // Highlight the link of the section currently in view. Sections without a nav link clear the
+  // highlight, except the message form, which belongs to "Contact".
   useEffect(() => {
-    const sections = navLinks
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => el !== null);
+    const navIds = new Set<string>(navLinks.map((l) => l.id));
+    const linkFor = (id: string) => (id === "send-message" ? "contact" : navIds.has(id) ? id : null);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
     if (!sections.length) return;
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive(visible[0].target.id);
+        if (visible[0]) setActive(linkFor(visible[0].target.id));
       },
       { rootMargin: "-40% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] },
     );
@@ -119,7 +121,7 @@ export function Navbar() {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="overflow-hidden border-t border-white/10 lg:hidden"
           >
-            <div className="container-page flex h-[calc(100dvh-72px)] flex-col pt-4 pb-8">
+            <div className="container-page flex h-[calc(100dvh-72px)] flex-col overflow-y-auto overscroll-contain pt-4 pb-8">
               <ul className="flex flex-col">
                 {navLinks.map((link, i) => (
                   <motion.li

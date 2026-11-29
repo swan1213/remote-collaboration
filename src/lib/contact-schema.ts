@@ -1,7 +1,12 @@
 import { z } from "zod";
 import { countries } from "./content";
 
-/** Shared by the browser form (React Hook Form) and the API route, so both validate identically. */
+/**
+ * Validation for the "Send Us a Message" form. Messages are posted to FormSubmit (see site.formEndpoint),
+ * with the visitor's own email app (src/lib/mailto.ts) as the fallback.
+ */
+export const MESSAGE_MAX = 5000;
+
 export const contactSchema = z.object({
   fullName: z
     .string()
@@ -24,20 +29,7 @@ export const contactSchema = z.object({
     .string()
     .trim()
     .min(10, "Please write a message of at least 10 characters.")
-    .max(5000, "Please keep your message under 5,000 characters."),
+    .max(MESSAGE_MAX, `Please keep your message under ${MESSAGE_MAX.toLocaleString("en-US")} characters.`),
 });
-
-/** Anti-spam fields sent alongside the form. They are not shown to visitors. */
-export const antiSpamSchema = z.object({
-  /** Honeypot: hidden from people, but bots tend to fill it in. Must stay empty. */
-  website: z.string().max(200).optional().default(""),
-  /** Timestamp (ms) of when the form was rendered. Submissions faster than a person can type are dropped. */
-  startedAt: z.number().int().nonnegative(),
-  /** Cloudflare Turnstile token, only when Turnstile is configured. */
-  turnstileToken: z.string().max(4096).optional(),
-});
-
-export const contactRequestSchema = contactSchema.extend(antiSpamSchema.shape);
 
 export type ContactFormValues = z.input<typeof contactSchema>;
-export type ContactRequest = z.infer<typeof contactRequestSchema>;

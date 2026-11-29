@@ -1,7 +1,6 @@
 /**
  * Site-wide configuration.
- * Public values can be overridden with NEXT_PUBLIC_* environment variables (see .env.example).
- * Secrets (API keys) are NEVER read here. They are only used in src/app/api/contact/route.ts.
+ * Values can be overridden with NEXT_PUBLIC_* environment variables (see .env.example).
  */
 
 export const site = {
@@ -14,6 +13,15 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "joshua17@habi-labs.com",
   /** The single booking link used by every "Book a Call" button on the site. */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "https://calendly.com/joshualarraquel17/30min",
+  /**
+   * Where the contact form sends messages. FormSubmit (formsubmit.co) forwards them to `email`.
+   * The very first message triggers an "Activate Form" email to that inbox; click it once and
+   * every message after that is delivered. (A Formspree endpoint also works here.)
+   * Set NEXT_PUBLIC_FORM_ENDPOINT to an empty value to skip it and always open the visitor's email app.
+   */
+  formEndpoint:
+    process.env.NEXT_PUBLIC_FORM_ENDPOINT ??
+    `https://formsubmit.co/ajax/${process.env.NEXT_PUBLIC_CONTACT_EMAIL || "joshua17@habi-labs.com"}`,
   location: {
     city: "Bonifacio Global City, Taguig",
     region: "Metro Manila",

@@ -2,16 +2,16 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle, Send, X } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, CircleAlert, CircleCheck, LoaderCircle, MailCheck, Send, X } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { countries } from "@/lib/content";
-import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
+import { contactSchema, MESSAGE_MAX, type ContactFormValues } from "@/lib/contact-schema";
+import { contactEmail } from "@/lib/mailto";
 import { site } from "@/lib/site";
 import { buttonClasses } from "@/components/ui/button";
-import { Turnstile, turnstileSiteKey } from "./turnstile";
 
-type Notice = { type: "success" | "error"; title: string; message: ReactNode } | null;
+type Notice = { type: "success" | "error" | "mailto"; title: string; message: ReactNode } | null;
 
 const defaults: ContactFormValues = { fullName: "", email: "", country: "" as ContactFormValues["country"], subject: "", message: "" };
 
@@ -46,73 +46,84 @@ function Field({
   );
 }
 
+/**
+ * "Send Us a Message" form.
+ * Messages are posted to the form service in `site.formEndpoint` (FormSubmit), which forwards them
+ * to the company inbox. If that service can't be reached, the visitor gets a pre-filled email instead.
+ */
 export function ContactForm() {
   const uid = useId();
   const fid = (name: string) => `${uid}-${name}`;
   const [notice, setNotice] = useState<Notice>(null);
-  const startedAt = useRef(0); // when the form was shown, for the "too fast to be human" check
-  const [website, setWebsite] = useState(""); // honeypot
-  const [token, setToken] = useState("");
-  const [resetKey, setResetKey] = useState(0);
-
-  useEffect(() => {
-    startedAt.current = Date.now();
-  }, []);
+  const [honey, setHoney] = useState(""); // spam trap: real visitors never fill this in
 
   const {
     register,
     handleSubmit,
     reset,
     control,
-    setError,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>({ resolver: zodResolver(contactSchema), defaultValues: defaults, mode: "onTouched" });
 
   const messageLength = useWatch({ control, name: "message" })?.length ?? 0;
-  const onToken = useCallback((t: string) => setToken(t), []);
 
-  const onSubmit = async (values: ContactFormValues) => {
+  const onSubmit = async (form: ContactFormValues) => {
     setNotice(null);
-    if (turnstileSiteKey && !token) {
-      setNotice({ type: "error", title: "One more step", message: "Please complete the spam check above the button." });
+
+    // No form service configured: hand the message to the visitor's email app.
+    if (!site.formEndpoint) {
+      window.location.href = contactEmail(form).href;
+      setNotice({
+        type: "mailto",
+        title: "Your message is ready in your email app",
+        message: "Press Send in your email app to deliver it to us.",
+      });
       return;
     }
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website, startedAt: startedAt.current, turnstileToken: token || undefined }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        fieldErrors?: Partial<Record<keyof ContactFormValues, string>>;
-      };
 
-      if (!res.ok || !data.ok) {
-        if (data.fieldErrors) {
-          for (const [name, message] of Object.entries(data.fieldErrors)) {
-            if (name in defaults) setError(name as keyof ContactFormValues, { message });
-          }
-        }
-        throw new Error(data.error || "Something went wrong.");
-      }
+    try {
+      const res = await fetch(site.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.fullName.trim(),
+          email: form.email.trim(), // used as the reply-to address
+          country: form.country,
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+          _subject: `Website enquiry: ${form.subject.trim()} from ${form.fullName.trim()}`,
+          _template: "table",
+          _captcha: "false",
+          _honey: honey, // spam trap: real visitors never fill this in
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: boolean | string; ok?: boolean; message?: string };
+      // FormSubmit answers { success: "true" | "false", message }, Formspree answers { ok: true }
+      const ok = res.ok && (data.success === true || data.success === "true" || data.ok === true);
+      if (!ok) throw new Error(data.message || res.statusText || "Request failed");
 
       reset(defaults);
-      startedAt.current = Date.now();
       setNotice({
         type: "success",
-        title: "Message sent. Thank you!",
-        message: `We've received your message and will reply to you by email. ${site.responseTime}`,
+        title: "Thanks, your message has been sent.",
+        message: site.responseTime,
       });
     } catch (err) {
+      console.error("Contact form error:", err);
+      // Show the form service's own explanation (e.g. "This form needs Activation…") when it gives one.
+      const reason = err instanceof Error && err.message && err.message !== "Failed to fetch" ? err.message : "";
       setNotice({
         type: "error",
-        title: "Your message wasn't sent",
+        title: "Sorry, that didn't go through.",
         message: (
           <>
-            {err instanceof Error && err.message !== "Failed to fetch" ? err.message : "Please check your connection and try again."}{" "}
-            You can also email us at{" "}
+            {reason && <span className="mb-1 block italic">{reason}</span>}
+            You can{" "}
+            <a className="font-semibold underline underline-offset-2" href={contactEmail(getValues()).href}>
+              send it from your email app
+            </a>{" "}
+            instead (your message is filled in), or email us directly at{" "}
             <a className="font-semibold underline underline-offset-2" href={`mailto:${site.email}`}>
               {site.email}
             </a>
@@ -120,9 +131,6 @@ export function ContactForm() {
           </>
         ),
       });
-    } finally {
-      setToken("");
-      setResetKey((k) => k + 1);
     }
   };
 
@@ -130,6 +138,12 @@ export function ContactForm() {
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? `${fid(name)}-error` : undefined,
   });
+
+  const noticeStyles = {
+    success: { box: "border-emerald-200 bg-emerald-50 text-emerald-900", Icon: CircleCheck, icon: "text-emerald-600" },
+    mailto: { box: "border-emerald-200 bg-emerald-50 text-emerald-900", Icon: MailCheck, icon: "text-emerald-600" },
+    error: { box: "border-red-200 bg-red-50 text-red-900", Icon: CircleAlert, icon: "text-red-600" },
+  } as const;
 
   return (
     <form onSubmit={(e) => void handleSubmit(onSubmit)(e)} noValidate className="relative space-y-5" aria-label="Send us a message">
@@ -163,7 +177,12 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <Field id={fid("message")} label="Message" error={errors.message?.message} hint={`${messageLength} / 5,000 characters`}>
+      <Field
+        id={fid("message")}
+        label="Message"
+        error={errors.message?.message}
+        hint={`${messageLength.toLocaleString("en-US")} / ${MESSAGE_MAX.toLocaleString("en-US")} characters`}
+      >
         <textarea
           id={fid("message")}
           rows={6}
@@ -174,13 +193,11 @@ export function ContactForm() {
         />
       </Field>
 
-      {/* Honeypot: invisible to people and screen readers; bots usually fill it in. */}
+      {/* honeypot field, hidden from people; bots tend to fill it in */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-        <label htmlFor={fid("website")}>Leave this field empty</label>
-        <input id={fid("website")} type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        <label htmlFor={fid("honey")}>Leave this field empty</label>
+        <input id={fid("honey")} type="text" name="_honey" tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
       </div>
-
-      <Turnstile onToken={onToken} resetKey={resetKey} />
 
       <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-navy-500 sm:max-w-xs">
@@ -190,7 +207,7 @@ export function ContactForm() {
           </a>
           .
         </p>
-        <button type="submit" disabled={isSubmitting} className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}>
+        <button type="submit" disabled={isSubmitting} aria-describedby={isSubmitting ? fid("sending") : undefined} className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}>
           {isSubmitting ? (
             <>
               <LoaderCircle className="size-5 animate-spin" aria-hidden="true" /> Sending…
@@ -204,6 +221,11 @@ export function ContactForm() {
       </div>
 
       <div aria-live="polite" role="status">
+        {isSubmitting && (
+          <p id={fid("sending")} className="text-sm text-navy-500">
+            Sending your message… this can take up to a minute. Please keep this page open.
+          </p>
+        )}
         <AnimatePresence>
           {notice && (
             <motion.div
@@ -211,15 +233,12 @@ export function ContactForm() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
-              className={`flex gap-3 rounded-2xl border p-4 ${
-                notice.type === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-red-200 bg-red-50 text-red-900"
-              }`}
+              className={`flex gap-3 rounded-2xl border p-4 ${noticeStyles[notice.type].box}`}
             >
-              {notice.type === "success" ? (
-                <CircleCheck className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden="true" />
-              ) : (
-                <CircleAlert className="mt-0.5 size-5 shrink-0 text-red-600" aria-hidden="true" />
-              )}
+              {(() => {
+                const { Icon, icon } = noticeStyles[notice.type];
+                return <Icon className={`mt-0.5 size-5 shrink-0 ${icon}`} aria-hidden="true" />;
+              })()}
               <div className="flex-1 text-sm leading-relaxed">
                 <p className="font-semibold">{notice.title}</p>
                 <p className="mt-0.5">{notice.message}</p>

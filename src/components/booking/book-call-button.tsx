@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, CalendarDays } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClasses, type ButtonSize, type ButtonVariant } from "@/components/ui/button";
 
@@ -22,6 +23,7 @@ type Props = {
 /**
  * Every "Book a Call" button on the site uses this component, so they all lead to the same place:
  * a smooth scroll to the contact section with the embedded booking calendar (no popup).
+ * It uses next/link, so from other pages (e.g. /privacy) it navigates without a full page reload.
  */
 export function BookCallButton({
   children = "Book a Call",
@@ -33,12 +35,12 @@ export function BookCallButton({
   href = BOOKING_HREF,
 }: Props) {
   return (
-    <a href={href} onClick={onOpen} className={buttonClasses({ variant, size, className })}>
+    <Link href={href} onClick={onOpen} className={buttonClasses({ variant, size, className })}>
       {icon === "calendar" && <CalendarDays className="size-[1.1em]" aria-hidden="true" />}
       <span>{children}</span>
       {icon === "arrow" && (
         <ArrowRight className="size-[1.1em] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       )}
-    </a>
+    </Link>
   );
 }
