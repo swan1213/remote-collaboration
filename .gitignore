@@ -1,13 +1,8 @@
 node_modules
 .next
 out
-dist
-.DS_Store
+.env*
 *.log
-*.tsbuildinfo
-next-env.d.ts
 
-# local env files (never commit secrets)
-.env
-.env*.local
-.vercel
+# Local Netlify folder
+.netlify

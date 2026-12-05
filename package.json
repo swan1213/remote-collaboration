@@ -1,35 +1,15 @@
 {
-  "name": "habi-labs-website",
-  "version": "2.0.0",
+  "name": "habi-labs-site",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "start": "next start"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.9",
-    "framer-motion": "^14.14.0",
-    "lucide-react": "^1.84.0",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "^16.4.6",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
-  },
-  "engines": {
-    "node": ">=20.9"
+    "react-dom": "^19.3.1"
   }
 }

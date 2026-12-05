@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumivane — AI Internship · San Francisco</title>
+  <meta name="description" content="Lumivane is an AI-first software studio in San Francisco. Join our AI Internship — no programming experience required. Learn to build real software with AI." />
+  <meta name="theme-color" content="#07060d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='.5' stop-color='%23ff5fa2'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 L38 26 L60 32 L38 38 L32 60 L26 38 L4 32 L26 26 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Cursor + sparkles -->
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Ambient background -->
+  <div class="aurora" aria-hidden="true">
+    <span class="a1"></span><span class="a2"></span><span class="a3"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <a href="#top" class="brand" aria-label="Lumivane home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 L38 26 L60 32 L38 38 L32 60 L26 38 L4 32 L26 26 Z" fill="url(#bm)"/>
+      </svg>
+      <span>Lumivane</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#approach">Approach</a>
+      <a href="#role">The Role</a>
+      <a href="#training">Training</a>
+      <a href="#who">Who</a>
+      <a href="#office">Office</a>
+      <a href="#careers">Careers</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#book" class="btn btn-sm btn-glow magnetic nav-cta" data-book>Book a call</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#approach">Approach</a>
+    <a href="#role">The Role</a>
+    <a href="#training">Training</a>
+    <a href="#who">Who we're looking for</a>
+    <a href="#office">Office</a>
+    <a href="#careers">Careers</a>
+    <a href="#faq">FAQ</a>
+    <a href="#book" class="btn btn-glow">Book a call</a>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <canvas id="hero3d" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow reveal"><span class="pulse"></span> Now hiring · AI Interns · San Francisco + Remote US</p>
+        <h1 class="hero-title split">
+          Forget traditional<br/>software engineering.
+          <em class="serif grad-text">The future is different.</em>
+        </h1>
+        <p class="hero-sub reveal" style="--d:.5s">
+          You don't need to be an experienced programmer to start building software anymore.
+          At Lumivane, you'll learn to think, communicate, and build real products <strong>with AI</strong>.
+        </p>
+        <div class="hero-cta reveal" style="--d:.65s">
+          <button class="btn btn-glow magnetic" data-book>
+            <span>Book a call with hiring</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a href="#role" class="btn btn-ghost magnetic">Explore the role</a>
+        </div>
+        <ul class="hero-chips reveal" style="--d:.8s">
+          <li>✦ No CS degree required</li>
+          <li>✦ Hands-on training</li>
+          <li>✦ Remote across the US</li>
+          <li>✦ Path to full-time</li>
+        </ul>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Curiosity</span><i>✦</i><span>Prompting</span><i>✦</i><span>Building</span><i>✦</i><span>Testing</span><i>✦</i><span>Shipping</span><i>✦</i><span>Learning</span><i>✦</i><span>Human judgment</span><i>✦</i><span>AI-assisted dev</span><i>✦</i>
+        <span>Curiosity</span><i>✦</i><span>Prompting</span><i>✦</i><span>Building</span><i>✦</i><span>Testing</span><i>✦</i><span>Shipping</span><i>✦</i><span>Learning</span><i>✦</i><span>Human judgment</span><i>✦</i><span>AI-assisted dev</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container two-col">
+        <div>
+          <p class="kicker reveal">01 — About Lumivane</p>
+          <h2 class="h2 split">A software studio, <em class="serif">now in</em> San Francisco.</h2>
+        </div>
+        <div class="about-copy">
+          <p class="lead reveal">
+            We started our business as a software development company and have now expanded into the United States,
+            with our office in <strong>San Francisco, California</strong>.
+          </p>
+          <p class="reveal" style="--d:.1s">
+            As we grow in the American market, we're building a nationwide team of enthusiastic people who want to be part of
+            the fast-growing AI industry. Our vision is to open doors for people who might otherwise find it hard to enter
+            traditional software engineering.
+          </p>
+          <p class="reveal" style="--d:.2s">
+            AI is changing not only <em>how</em> software is built, but also <em>who</em> gets to build it.
+          </p>
+          <div class="stat-row reveal" style="--d:.3s">
+            <div class="stat"><b data-count="0">0</b><span>years of coding<br/>experience required</span></div>
+            <div class="stat"><b>SF</b><span>office in<br/>San Francisco, CA</span></div>
+            <div class="stat"><b>US</b><span>remote roles<br/>nationwide</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH: OLD vs NEW ============ -->
+    <section class="section approach" id="approach">
+      <div class="container">
+        <p class="kicker reveal">02 — Why no experience is required</p>
+        <h2 class="h2 split center">Imagine you want to build <em class="serif grad-text">an app.</em></h2>
+
+        <div class="versus">
+          <article class="vs-card old tilt reveal">
+            <div class="glare"></div>
+            <span class="tag">Before</span>
+            <h3>The traditional path</h3>
+            <ul class="vs-list">
+              <li>Years studying programming languages</li>
+              <li>Learn frameworks & databases by hand</li>
+              <li>Configure development environments</li>
+              <li>Write every line of code manually</li>
+              <li>Debug complicated problems alone</li>
+            </ul>
+            <div class="vs-meter"><span style="--w:92%"></span><small>Time to first app: years</small></div>
+          </article>
+
+          <div class="vs-arrow reveal" aria-hidden="true">
+            <svg viewBox="0 0 120 40"><path d="M2 20 H110 M96 6 L112 20 L96 34"/></svg>
+          </div>
+
+          <article class="vs-card new tilt reveal" style="--d:.15s">
+            <div class="glare"></div>
+            <span class="tag tag-hot">Now</span>
+            <h3>The AI-assisted path</h3>
+            <ul class="vs-list">
+              <li>Understand what you want to accomplish</li>
+              <li>Explain your requirements clearly to AI</li>
+              <li>Guide it, review its output, iterate</li>
+              <li>Test the result and recognise mistakes</li>
+              <li>Ship something that actually works</li>
+            </ul>
+            <div class="vs-meter"><span style="--w:28%"></span><small>Time to first app: weeks</small></div>
+          </article>
+        </div>
+
+        <h3 class="sub-h reveal">You can ask AI to…</h3>
+        <div class="ask-grid">
+          <article class="ask tilt reveal">
+            <div class="glare"></div>
+            <div class="ask-ico ico-violet"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+            <h4>Build layouts & interfaces</h4>
+            <p>Websites and app screens from a clear description.</p>
+          </article>
+          <article class="ask tilt reveal" style="--d:.05s">
+            <div class="glare"></div>
+            <div class="ask-ico ico-pink"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+            <h4>Generate & modify code</h4>
+            <p>Draft, refactor and extend programs in any language.</p>
+          </article>
+          <article class="ask tilt reveal" style="--d:.1s">
+            <div class="glare"></div>
+            <div class="ask-ico ico-cyan"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h4>Implement new features</h4>
+            <p>Turn an idea into working functionality, step by step.</p>
+          </article>
+          <article class="ask tilt reveal" style="--d:.15s">
+            <div class="glare"></div>
+            <div class="ask-ico ico-lime"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6"/></svg></div>
+            <h4>Find errors & fixes</h4>
+            <p>Identify bugs and suggest solutions you can verify.</p>
+          </article>
+          <article class="ask tilt reveal" style="--d:.2s">
+            <div class="glare"></div>
+            <div class="ask-ico ico-amber"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h12v18H6a2 2 0 01-2-2zM8 7h6M8 11h8"/></svg></div>
+            <h4>Explain concepts</h4>
+            <p>Learn unfamiliar technical ideas in plain language.</p>
+          </article>
+          <article class="ask tilt reveal" style="--d:.25s">
+            <div class="glare"></div>
+            <div class="ask-ico ico-violet"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg></div>
+            <h4>Improve & automate</h4>
+            <p>Upgrade existing apps and automate repetitive workflows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BIG QUOTE ============ -->
+    <section class="quote-band">
+      <div class="container">
+        <blockquote class="big-quote split">
+          AI does not eliminate the need for <em class="serif grad-text">human judgment.</em>
+        </blockquote>
+        <p class="quote-sub reveal">
+          You still evaluate results, test applications, recognise mistakes, and improve the solution.
+          We believe working effectively <em>with</em> AI is becoming more important than memorising programming languages.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ ROLE ============ -->
+    <section class="section role" id="role">
+      <div class="container role-grid">
+        <div class="role-sticky">
+          <p class="kicker reveal">03 — The role</p>
+          <h2 class="h2 split">AI Intern.<br/><em class="serif">What you'll do.</em></h2>
+          <p class="reveal muted">You'll learn through hands-on work, not just theory, and take on more responsibility as your skills grow.</p>
+          <button class="btn btn-glow magnetic reveal" data-book>Talk to us about it</button>
+        </div>
+        <ol class="role-list">
+          <li class="reveal"><span class="num">01</span><div><h4>Build with AI tools</h4><p>Use AI to develop websites, applications, and software solutions.</p></div></li>
+          <li class="reveal"><span class="num">02</span><div><h4>Communicate requirements</h4><p>Learn how to describe development requirements to AI clearly and precisely.</p></div></li>
+          <li class="reveal"><span class="num">03</span><div><h4>Review, test & improve</h4><p>Generate code, then review, test and improve what AI produces.</p></div></li>
+          <li class="reveal"><span class="num">04</span><div><h4>Explore automation</h4><p>Experiment with AI-powered applications and workflow automation.</p></div></li>
+          <li class="reveal"><span class="num">05</span><div><h4>Ship real projects</h4><p>Take part in practical development projects with real outcomes.</p></div></li>
+          <li class="reveal"><span class="num">06</span><div><h4>Collaborate</h4><p>Work with teammates, share ideas, and learn from each other.</p></div></li>
+          <li class="reveal"><span class="num">07</span><div><h4>Grow ownership</h4><p>Gradually take responsibility for development tasks as your abilities improve.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TRAINING ============ -->
+    <section class="section training" id="training">
+      <div class="container">
+        <p class="kicker reveal center">04 — Training & development</p>
+        <h2 class="h2 split center">From <em class="serif">zero</em> to <em class="serif grad-text">confident builder.</em></h2>
+        <p class="center muted reveal narrow">We train interns, including people starting with absolutely no software engineering experience. You don't have to know everything before you join.</p>
+
+        <div class="timeline">
+          <div class="tl-line" aria-hidden="true"><span></span></div>
+          <div class="tl-item reveal"><div class="tl-dot">1</div><div class="tl-card"><h4>Understand AI tools</h4><p>What modern AI tools can do, and where their limits are.</p></div></div>
+          <div class="tl-item reveal"><div class="tl-dot">2</div><div class="tl-card"><h4>Prompt with precision</h4><p>Effective prompting and instruction techniques.</p></div></div>
+          <div class="tl-item reveal"><div class="tl-dot">3</div><div class="tl-card"><h4>Software foundations</h4><p>Basic development concepts, explained in plain language.</p></div></div>
+          <div class="tl-item reveal"><div class="tl-dot">4</div><div class="tl-card"><h4>Build with AI</h4><p>Create real applications with AI assistance.</p></div></div>
+          <div class="tl-item reveal"><div class="tl-dot">5</div><div class="tl-card"><h4>Test & troubleshoot</h4><p>Find problems, fix them, and improve your results.</p></div></div>
+          <div class="tl-item reveal"><div class="tl-dot">6</div><div class="tl-card"><h4>Join real projects</h4><p>Build the confidence to contribute to live development work.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE (3D ORBIT) ============ -->
+    <section class="section experience">
+      <div class="container two-col center-v">
+        <div class="orbit-wrap reveal" aria-hidden="true">
+          <div class="orbit-scene">
+            <div class="orbit-core"><span>You</span></div>
+            <div class="orbit ring-1"><b>Curiosity</b><b>Prompting</b><b>Testing</b></div>
+            <div class="orbit ring-2"><b>Teamwork</b><b>Shipping</b><b>Judgment</b><b>Learning</b></div>
+          </div>
+        </div>
+        <div>
+          <p class="kicker reveal">05 — Why we believe in this</p>
+          <h2 class="h2 split">Not an experiment. <em class="serif grad-text">Already working.</em></h2>
+          <p class="reveal">
+            We've already brought people with little or no software engineering experience into our team. With training,
+            hands-on work, and modern AI tools, they learned to use AI effectively and contribute to development.
+          </p>
+          <p class="reveal" style="--d:.1s">
+            We've seen motivated beginners grow into capable AI-assisted developers when they get the right guidance and
+            opportunities. Now, with our San Francisco office open, we want to bring the same opportunity to people across America.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO ============ -->
+    <section class="section who" id="who">
+      <div class="container">
+        <p class="kicker reveal">06 — Who we're looking for</p>
+        <h2 class="h2 split">Attitude & potential <em class="serif">over</em> credentials.</h2>
+
+        <div class="who-grid">
+          <div class="who-col reveal">
+            <h3 class="sub-h left">You might be…</h3>
+            <div class="pill-cloud">
+              <span class="pill">🎓 A university student interested in AI</span>
+              <span class="pill">🌱 A recent graduate seeking a first role</span>
+              <span class="pill">✏️ Someone with no programming experience</span>
+              <span class="pill">🔄 A professional considering a career change</span>
+              <span class="pill">🧪 Someone who loves experimenting with AI tools</span>
+              <span class="pill">🚀 Ambitious to enter the tech industry</span>
+            </div>
+          </div>
+          <div class="who-col reveal" style="--d:.1s">
+            <h3 class="sub-h left">Our ideal candidates are…</h3>
+            <div class="trait-grid">
+              <div class="trait tilt"><div class="glare"></div><b>Passionate</b><span>about AI & emerging tech</span></div>
+              <div class="trait tilt"><div class="glare"></div><b>Curious</b><span>and eager to learn</span></div>
+              <div class="trait tilt"><div class="glare"></div><b>Self-motivated</b><span>and responsible</span></div>
+              <div class="trait tilt"><div class="glare"></div><b>Fearless</b><span>with unfamiliar tools</span></div>
+              <div class="trait tilt"><div class="glare"></div><b>Clear</b><span>communicators of ideas</span></div>
+              <div class="trait tilt"><div class="glare"></div><b>Resilient</b><span>learn from mistakes</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="note reveal">No professional AI experience, programming experience, or computer science degree required.</p>
+      </div>
+    </section>
+
+    <!-- ============ OFFICE ============ -->
+    <section class="section office" id="office">
+      <div class="container">
+        <p class="kicker reveal">07 — Location & work arrangement</p>
+        <h2 class="h2 split">Rooted in <em class="serif grad-text">San Francisco.</em> Open to the US.</h2>
+
+        <div class="office-grid">
+          <article class="office-card sf tilt reveal">
+            <div class="glare"></div>
+            <svg class="bridge" viewBox="0 0 600 220" aria-hidden="true">
+              <defs>
+                <linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ffb547"/></linearGradient>
+              </defs>
+              <path class="draw" d="M0 170 H600" />
+              <path class="draw" d="M150 170 V40 M170 170 V40 M430 170 V40 M450 170 V40" />
+              <path class="draw" d="M150 40 H170 M430 40 H450 M150 80 H170 M430 80 H450 M150 120 H170 M430 120 H450" />
+              <path class="draw cable" d="M0 150 Q80 150 160 42 Q300 165 440 42 Q520 150 600 150" />
+              <path class="draw thin" d="M40 150 V170 M80 140 V170 M120 108 V170 M200 82 V170 M240 112 V170 M280 128 V170 M320 128 V170 M360 112 V170 M400 82 V170 M480 108 V170 M520 140 V170 M560 150 V170"/>
+              <path class="wave" d="M0 195 Q25 185 50 195 T100 195 T150 195 T200 195 T250 195 T300 195 T350 195 T400 195 T450 195 T500 195 T550 195 T600 195"/>
+            </svg>
+            <span class="tag tag-hot">HQ · In person</span>
+            <h3>San Francisco, California</h3>
+            <p>Candidates in California, especially the <strong>San Francisco Bay Area</strong>, are especially welcome. We value people who can commute to the office when in-person collaboration is needed.</p>
+          </article>
+
+          <article class="office-card remote tilt reveal" style="--d:.12s">
+            <div class="glare"></div>
+            <div class="us-dots" aria-hidden="true"></div>
+            <span class="tag">Remote · Nationwide</span>
+            <h3>Anywhere in the United States</h3>
+            <p>Remote opportunities are available to qualified, motivated candidates across the US. We're expanding recruitment nationwide.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAREERS ============ -->
+    <section class="section careers" id="careers">
+      <div class="container">
+        <p class="kicker reveal center">08 — Career opportunities</p>
+        <h2 class="h2 split center">An internship that's <em class="serif grad-text">a starting point.</em></h2>
+        <p class="center muted reveal narrow">Interns who show strong progress, responsibility, and real contributions may move into full-time engineering positions after completing the internship and a performance review.</p>
+
+        <div class="path">
+          <div class="path-step reveal"><span class="ps-ico">✦</span><h4>Introduce yourself</h4><p>Book a short call with our hiring manager.</p></div>
+          <div class="path-step reveal" style="--d:.1s"><span class="ps-ico">◆</span><h4>AI Intern</h4><p>Train, build, and learn on real projects.</p></div>
+          <div class="path-step reveal" style="--d:.2s"><span class="ps-ico">▲</span><h4>Grow & evaluate</h4><p>Show progress, ownership and impact.</p></div>
+          <div class="path-step reveal" style="--d:.3s"><span class="ps-ico">★</span><h4>Full-time engineer</h4><p>Join our engineering team long-term.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq">
+      <div class="container narrow-wide">
+        <p class="kicker reveal">09 — Questions</p>
+        <h2 class="h2 split">Good to <em class="serif">know.</em></h2>
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>Do I really need zero coding experience?<i></i></summary>
+            <p>Yes. No professional programming experience, AI experience, or computer science degree is required. We care more about curiosity, motivation, and willingness to learn.</p>
+          </details>
+          <details class="reveal">
+            <summary>Will I get training?<i></i></summary>
+            <p>Yes. Training covers modern AI tools, effective prompting, basic software development concepts, building with AI, and testing and troubleshooting, so you can contribute to real projects with confidence.</p>
+          </details>
+          <details class="reveal">
+            <summary>Is the internship remote or in-person?<i></i></summary>
+            <p>Both. Our office is in San Francisco, and Bay Area candidates are especially welcome for in-person collaboration. Remote opportunities are available across the United States.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can the internship lead to a full-time job?<i></i></summary>
+            <p>It's designed as a starting point. Interns who show strong progress and responsibility may transition into full-time engineering roles after completing the internship and a performance evaluation.</p>
+          </details>
+          <details class="reveal">
+            <summary>How do I apply?<i></i></summary>
+            <p>Book a 30-minute introduction call with our hiring manager, Carlos Roman, using the scheduler below. Just bring your curiosity.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK ============ -->
+    <section class="section book" id="book">
+      <div class="container">
+        <p class="kicker reveal center">10 — Start your journey</p>
+        <h2 class="h2 split center">Ready? <em class="serif grad-text">Let's talk.</em></h2>
+        <p class="center muted reveal narrow">You don't need an impressive technical background to introduce yourself. Pick a time that works for you, and we'll take it from there.</p>
+
+        <div class="book-grid">
+          <aside class="manager reveal">
+            <div class="mgr-card tilt">
+              <div class="glare"></div>
+              <div class="avatar"><span>CR</span></div>
+              <h3>Carlos Roman</h3>
+              <p class="role-label">Hiring Manager · Lumivane</p>
+              <ul class="mgr-meta">
+                <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30-minute intro call</li>
+                <li><svg viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3z"/></svg>Online video meeting</li>
+                <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>San Francisco · Remote US</li>
+              </ul>
+
+              <form class="quick-book" id="quickBook" novalidate>
+                <p class="qb-title">Quick book</p>
+                <label><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+                <label><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="jane@email.com" required /></label>
+                <button type="submit" class="btn btn-glow magnetic full">Choose a time →</button>
+                <small class="qb-hint">Opens Carlos's calendar with your details filled in.</small>
+              </form>
+            </div>
+          </aside>
+
+          <div class="calendly-shell reveal" style="--d:.1s">
+            <div class="calendly-frame">
+              <div class="calendly-inline-widget"
+                   data-url="https://calendly.com/carlosromanism/30min?hide_gdpr_banner=1&background_color=0f0d1a&text_color=f5f3ff&primary_color=a78bfa"
+                   style="min-width:300px;height:720px;"></div>
+              <noscript>
+                <p>JavaScript is off. <a href="https://calendly.com/carlosromanism/30min">Book on Calendly →</a></p>
+              </noscript>
+            </div>
+            <p class="cal-fallback">Calendar not loading? <a href="https://calendly.com/carlosromanism/30min" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final">
+      <div class="container center">
+        <h2 class="mega split">Start with curiosity.<br/><em class="serif grad-text">Build with AI.</em></h2>
+        <p class="reveal muted">Turn your ideas into reality.</p>
+        <button class="btn btn-glow btn-lg magnetic reveal" data-book>Book your intro call</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container foot-grid">
+      <div>
+        <a href="#top" class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L38 26 L60 32 L38 38 L32 60 L26 38 L4 32 L26 26 Z" fill="url(#bm)"/></svg>
+          <span>Lumivane</span>
+        </a>
+        <p class="muted small">An AI-first software studio.<br/>San Francisco, California.</p>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#about">About</a><a href="#approach">Approach</a><a href="#office">Office</a>
+      </div>
+      <div>
+        <h5>Internship</h5>
+        <a href="#role">The role</a><a href="#training">Training</a><a href="#careers">Careers</a><a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h5>Hiring</h5>
+        <a href="#book" data-book>Book with Carlos Roman</a>
+        <a href="https://calendly.com/carlosromanism/30min" target="_blank" rel="noopener">Calendly ↗</a>
+      </div>
+    </div>
+    <div class="container foot-bottom">
+      <span>© <span id="year"></span> Lumivane. All rights reserved.</span>
+      <span>Made by humans, with AI ✦</span>
+    </div>
+  </footer>
+
+  <!-- Floating booking pill -->
+  <button class="float-book magnetic" data-book aria-label="Book a call with our hiring manager">
+    <span class="fb-dot"></span> Book a call
+  </button>
+
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/hero3d.js" defer></script>
+</body>
+</html>
